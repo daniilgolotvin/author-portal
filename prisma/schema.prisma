@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         String   @default("READER")
+  posts        Post[]
+}
+
+model Post {
+  id             String     @id @default(cuid())
+  slug           String     @unique
+  title          String
+  excerpt        String
+  contentMarkdown String
+  contentHtml    String
+  status         String     @default("DRAFT")
+  coverUrl       String?
+  priority       Int        @default(0)
+  collection     String?
+  meaning        String?
+  tags           String?
+  publishedAt    DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  author         User?      @relation(fields: [authorId], references: [id])
+  authorId       String?
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  email     String
+  name      String?
+  body      String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
