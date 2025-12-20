@@ -1,6 +1,7 @@
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="48" height="48" rx="12" fill="#1D4ED8"/>
-  <path d="M13 32L19 16H23.5L17.5 32H13Z" fill="white" opacity="0.9"/>
-  <path d="M21 32L27 16H31.5L25.5 32H21Z" fill="#BFDBFE"/>
-  <circle cx="32" cy="18" r="4" fill="white" opacity="0.9"/>
+  <rect x="0.1" y="0" width="48" height="48" rx="12" fill="#1d4ed8"/>
+  <path d="M 13 32 L 19 16 H 23.5 L 17.5 32 H 13 Z" fill="white" />
+  <path d="M 21 32 L 26.6 16.1 H 30.8 L 25.2 32 H 21 Z" fill="white"/>
+
+            <circle fill="white" transform="matrix(1.4,0,0,1.1,-6.5,-1.7)" cx="26.8" cy="20.1" r="4"/>
 </svg>
